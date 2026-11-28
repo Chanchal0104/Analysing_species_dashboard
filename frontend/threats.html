@@ -1,0 +1,45 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Threat Analysis</title>
+    <link rel="stylesheet" href="css/style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+<header class="navbar">
+    <a class="logo" href="index.html">🌿 BioConserve</a>
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="dashboard.html">Dashboard</a>
+        <a href="species.html">Species</a>
+        <a class="active" href="threats.html">Threats</a>
+        <a href="geography.html">Geography</a>
+    </nav>
+</header>
+
+<section class="page-header">
+    <h1>Biodiversity Threat Analysis</h1>
+    <p>Explore threats and pressures affecting species.</p>
+</section>
+
+<main class="dashboard-container">
+    <div class="chart-card">
+        <h3>Recorded Threats</h3>
+        <p id="threatMessage" class="message">
+            Waiting for backend data...
+        </p>
+        <canvas id="threatChart"></canvas>
+    </div>
+</main>
+
+<footer>
+    <p>Data source: IUCN Red List</p>
+</footer>
+
+<script src="js/threats.js"></script>
+</body>
+</html>

@@ -1,0 +1,77 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Species Explorer</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="navbar">
+    <a class="logo" href="index.html">🌿 BioConserve</a>
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="dashboard.html">Dashboard</a>
+        <a class="active" href="species.html">Species</a>
+        <a href="threats.html">Threats</a>
+        <a href="geography.html">Geography</a>
+    </nav>
+</header>
+
+<section class="page-header">
+    <h1>Species Explorer</h1>
+    <p>Search and explore species conservation assessments.</p>
+</section>
+
+<main class="dashboard-container">
+
+    <div class="filter-bar">
+        <input type="text" id="speciesSearch"
+               placeholder="Enter species name...">
+
+        <select id="categoryFilter">
+            <option value="">All Categories</option>
+            <option value="CR">Critically Endangered</option>
+            <option value="EN">Endangered</option>
+            <option value="VU">Vulnerable</option>
+            <option value="NT">Near Threatened</option>
+            <option value="LC">Least Concern</option>
+            <option value="DD">Data Deficient</option>
+        </select>
+
+        <button id="searchButton">Search</button>
+    </div>
+
+    <p id="speciesMessage" class="message">
+        Search will work after connecting the backend.
+    </p>
+
+    <div style="overflow-x:auto">
+        <table class="data-table">
+            <thead>
+                <tr>
+                    <th>Scientific Name</th>
+                    <th>Category</th>
+                    <th>Population Trend</th>
+                    <th>Assessment Year</th>
+                </tr>
+            </thead>
+            <tbody id="speciesTable">
+                <tr>
+                    <td colspan="4">No records loaded yet.</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+</main>
+
+<footer>
+    <p>IUCN Red List Species Explorer</p>
+</footer>
+
+<script src="js/species.js"></script>
+</body>
+</html>

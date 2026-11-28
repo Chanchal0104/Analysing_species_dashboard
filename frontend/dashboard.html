@@ -1,0 +1,85 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Biodiversity Dashboard</title>
+    <link rel="stylesheet" href="css/style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+<header class="navbar">
+    <a class="logo" href="index.html">🌿 BioConserve</a>
+    <nav>
+        <a href="index.html">Home</a>
+        <a class="active" href="dashboard.html">Dashboard</a>
+        <a href="species.html">Species</a>
+        <a href="threats.html">Threats</a>
+        <a href="geography.html">Geography</a>
+    </nav>
+</header>
+
+<section class="page-header">
+    <h1>Biodiversity Analytics Dashboard</h1>
+    <p>Explore global and Indian species conservation information.</p>
+</section>
+
+<main class="dashboard-container">
+
+    <div class="filter-bar">
+        <select id="regionFilter">
+            <option value="global">Global</option>
+            <option value="IN">India</option>
+        </select>
+        <button id="applyFilter">Apply Filter</button>
+    </div>
+
+    <div class="stats-grid">
+        <div class="stat-card">
+            <p>Species Assessments</p>
+            <h2 id="totalSpecies">--</h2>
+        </div>
+        <div class="stat-card">
+            <p>Critically Endangered</p>
+            <h2 id="criticalSpecies">--</h2>
+        </div>
+        <div class="stat-card">
+            <p>Endangered</p>
+            <h2 id="endangeredSpecies">--</h2>
+        </div>
+        <div class="stat-card">
+            <p>Vulnerable</p>
+            <h2 id="vulnerableSpecies">--</h2>
+        </div>
+    </div>
+
+    <div class="chart-grid">
+        <div class="chart-card">
+            <h3>Conservation Status Distribution</h3>
+            <canvas id="categoryChart"></canvas>
+        </div>
+
+        <div class="chart-card">
+            <h3>Population Trends</h3>
+            <canvas id="trendChart"></canvas>
+        </div>
+    </div>
+
+    <div class="chart-card" style="margin-top:22px">
+        <h3>Species Records</h3>
+        <p id="dashboardMessage" class="message">
+            Connect the backend to load real IUCN data.
+        </p>
+    </div>
+
+</main>
+
+<footer>
+    <p>Data source: IUCN Red List of Threatened Species</p>
+</footer>
+
+<script src="js/dashboard.js"></script>
+</body>
+</html>

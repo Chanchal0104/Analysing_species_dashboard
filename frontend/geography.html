@@ -1,0 +1,80 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Geographic Biodiversity Analysis</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="navbar">
+    <a class="logo" href="index.html">🌿 BioConserve</a>
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="dashboard.html">Dashboard</a>
+        <a href="species.html">Species</a>
+        <a href="threats.html">Threats</a>
+        <a class="active" href="geography.html">Geography</a>
+    </nav>
+</header>
+
+<section class="page-header">
+    <h1>Geographic Biodiversity Analysis</h1>
+    <p>Explore global and India-related IUCN assessment records.</p>
+</section>
+
+<main class="dashboard-container">
+    <div class="chart-card">
+        <h3>Explore Geographic Records</h3>
+        <p class="message">
+            This section will show country-wise assessment information.
+            We will connect it to the IUCN country endpoint in the backend.
+        </p>
+
+        <div class="filter-bar">
+            <select id="countrySelect">
+                <option value="global">Global</option>
+                <option value="IN">India</option>
+            </select>
+            <button id="countryButton">Load Records</button>
+        </div>
+
+        <p id="countryMessage" class="message">
+            Select a region to explore its records.
+        </p>
+    </div>
+</main>
+
+<footer>
+    <p>Data source: IUCN Red List</p>
+</footer>
+
+<script>
+document.getElementById("countryButton").addEventListener("click", async () => {
+    const country = document.getElementById("countrySelect").value;
+    const message = document.getElementById("countryMessage");
+
+    message.textContent = "Loading geographic records...";
+
+    try {
+        const response = await fetch(
+            `/api/geography?region=${encodeURIComponent(country)}`
+        );
+
+        if (!response.ok) throw new Error("Geography API unavailable");
+
+        const result = await response.json();
+        message.textContent =
+            `Loaded ${result.total ?? 0} assessment records.`;
+    } catch (error) {
+        message.textContent =
+            "Backend connection pending. Geographic data will appear after setup.";
+        console.error(error);
+    }
+});
+</script>
+
+</body>
+</html>
